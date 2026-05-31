@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Share Tech Mono", monospace;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  image-rendering: pixelated;
+}
+
+body {
+  background-color: #0a0a0f;
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #00ff8844;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e1e2e;
+  border: 1px solid #00ff8833;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2e2e3e;
+}
+
+@layer components {
+  .crt-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.03) 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  }
+
+  .pixel-border {
+    border: 3px solid #1e1e2e;
+    box-shadow: inset 2px 2px 0px #ffffff08, inset -2px -2px 0px #00000060,
+      4px 4px 0px #00000040;
+  }
+
+  .pixel-border-glow {
+    border: 2px solid #00ff8855;
+    box-shadow: 0 0 10px #00ff8833, 0 0 30px #00ff8811, inset 0 0 10px #00ff8808;
+  }
+
+  .pixel-btn {
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+    padding: 12px 24px;
+    border: 3px solid;
+    position: relative;
+    transition: all 0.1s step-start;
+    image-rendering: pixelated;
+  }
+
+  .pixel-btn-primary {
+    background: #00ff88;
+    color: #0a0a0f;
+    border-color: #00cc6a;
+    box-shadow: 0 4px 0 #008844, 0 0 15px #00ff8844;
+  }
+
+  .pixel-btn-primary:hover {
+    background: #33ffaa;
+    box-shadow: 0 2px 0 #008844, 0 0 25px #00ff8866;
+    transform: translateY(2px);
+  }
+
+  .pixel-btn-primary:active {
+    box-shadow: 0 0 0 #008844, 0 0 30px #00ff8888;
+    transform: translateY(4px);
+  }
+
+  .pixel-btn-secondary {
+    background: #b44dff;
+    color: #ffffff;
+    border-color: #8a3acc;
+    box-shadow: 0 4px 0 #6a2a99, 0 0 15px #b44dff44;
+  }
+
+  .pixel-btn-secondary:hover {
+    background: #c977ff;
+    box-shadow: 0 2px 0 #6a2a99, 0 0 25px #b44dff66;
+    transform: translateY(2px);
+  }
+
+  .pixel-btn-secondary:active {
+    box-shadow: 0 0 0 #6a2a99, 0 0 30px #b44dff88;
+    transform: translateY(4px);
+  }
+
+  .pixel-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .pixel-input {
+    font-family: "Share Tech Mono", monospace;
+    background: #0a0a0f;
+    border: 2px solid #1e1e2e;
+    color: #e0e0e0;
+    padding: 10px 14px;
+    transition: border-color 0.1s step-start, box-shadow 0.1s step-start;
+  }
+
+  .pixel-input:focus {
+    outline: none;
+    border-color: #00ff88;
+    box-shadow: 0 0 10px #00ff8844, inset 0 0 6px #00ff8811;
+  }
+
+  .pixel-input::placeholder {
+    color: #3a3a4a;
+  }
+}
+
+@keyframes bootUp {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.01);
+  }
+  40% {
+    opacity: 1;
+    transform: scaleY(0.01);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.boot-animation {
+  animation: bootUp 1s ease-out forwards;
+  transform-origin: center;
+}
